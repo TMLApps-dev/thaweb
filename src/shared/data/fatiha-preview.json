@@ -1,0 +1,96 @@
+{
+  "sha256": "2161040646088441d5ecbb3fbaaf1e955a9c66341b249aeed5dacf0c29aebaa8",
+  "surah": {
+    "id": 1,
+    "nameAr": "الفاتحة",
+    "nameSimple": "Al-Fatihah",
+    "nameFr": "L'ouverture",
+    "nameEn": "The Opener",
+    "revelationPlace": "makkah",
+    "bismillahPre": false,
+    "versesCount": 7,
+    "pages": [
+      1,
+      1
+    ],
+    "ayahs": [
+      {
+        "id": 1,
+        "key": "1:1",
+        "surah": 1,
+        "ayah": 1,
+        "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      },
+      {
+        "id": 2,
+        "key": "1:2",
+        "surah": 1,
+        "ayah": 2,
+        "text": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      },
+      {
+        "id": 3,
+        "key": "1:3",
+        "surah": 1,
+        "ayah": 3,
+        "text": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      },
+      {
+        "id": 4,
+        "key": "1:4",
+        "surah": 1,
+        "ayah": 4,
+        "text": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      },
+      {
+        "id": 5,
+        "key": "1:5",
+        "surah": 1,
+        "ayah": 5,
+        "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      },
+      {
+        "id": 6,
+        "key": "1:6",
+        "surah": 1,
+        "ayah": 6,
+        "text": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      },
+      {
+        "id": 7,
+        "key": "1:7",
+        "surah": 1,
+        "ayah": 7,
+        "text": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+        "page": 1,
+        "juz": 1,
+        "hizbQuarter": 1,
+        "sajda": false
+      }
+    ]
+  }
+}

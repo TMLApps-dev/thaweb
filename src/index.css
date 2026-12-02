@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --thw-bg: #F9F8F4;
+    --thw-surface: #FFFFFF;
+    --thw-surface-alt: #F2EFE8;
+    --thw-border: #E5E1D6;
+    --thw-text: #1B1F1D;
+    --thw-text-muted: #6B6F6B;
+    --thw-green: #14513E;
+    --thw-green-hover: #0F3E2F;
+    --thw-green-pale: #E3EAE5;
+    --thw-gold: #B08A3E;
+    --thw-paused-bg: #FBF3D5;
+    --thw-paused-text: #6E4F12;
+    --thw-glass: rgba(255, 255, 255, 0.80);
+    --thw-glass-solid: rgba(255, 255, 255, 0.96);
+  }
+
+  .theme-sepia {
+    --thw-bg: #F3EAD6;
+    --thw-surface: #FAF4E6;
+    --thw-surface-alt: #EAE0CA;
+    --thw-border: #DDD0B4;
+    --thw-text: #2B2318;
+    --thw-text-muted: #6E5E48;
+    --thw-green: #14513E;
+    --thw-green-hover: #0F3E2F;
+    --thw-green-pale: #E2DFCD;
+    --thw-gold: #9E782E;
+    --thw-paused-bg: #EFE0B6;
+    --thw-paused-text: #5F420C;
+    --thw-glass: rgba(250, 244, 230, 0.84);
+    --thw-glass-solid: rgba(250, 244, 230, 0.96);
+  }
+
+  .dark {
+    --thw-bg: #0C1512;
+    --thw-surface: #13201B;
+    --thw-surface-alt: #1A2B24;
+    --thw-border: #263A32;
+    --thw-text: #F2EFE8;
+    --thw-text-muted: #A9B5AE;
+    --thw-green: #2B8A6B;
+    --thw-green-hover: #36A37F;
+    --thw-green-pale: #1B332A;
+    --thw-gold: #D1AE60;
+    --thw-paused-bg: #362C13;
+    --thw-paused-text: #F6DC93;
+    --thw-glass: rgba(19, 32, 27, 0.80);
+    --thw-glass-solid: rgba(19, 32, 27, 0.96);
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    background-color: var(--thw-bg);
+    color: var(--thw-text);
+    scroll-behavior: smooth;
+  }
+
+  [dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", "IBM Plex Sans Arabic", Georgia, serif;
+}
+
+.font-quran {
+  font-family: "Amiri Quran", "Scheherazade New", "Traditional Arabic", serif;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.thw-glass-panel {
+  background-color: var(--thw-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .thw-glass-panel {
+    background-color: var(--thw-glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .thw-glass-panel {
+    background-color: var(--thw-glass-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Thaweb",
+  "description": "Lecteur du Coran simple, calme, gratuit, sans publicité ni compte, avec fonctionnement hors ligne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
