@@ -39,5 +39,5 @@ export default function App() {
     );
   }
 
-  return <SiteRoot />;
+  return <SiteRoot initialPath={pathname} />;
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { BrandIcon } from '../../shared/components/BrandIcon';
+import { BrandLogo } from '../../shared/components/BrandLogo';
 import { getAppHref, getSiteRoute, SUPPORTED_LANGS, type UiLang } from '../../shared/config/urls';
 import { BRAND_NAME, TRANSLATIONS } from '../../shared/i18n/translations';
 
@@ -51,7 +51,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ lang, onNavigate, onSwit
           }}
           className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#14513E] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14513E]"
         >
-          <BrandIcon size={32} />
+          <BrandLogo size={44} alt={BRAND_NAME[lang]} />
           <span className="font-display text-xl font-semibold">{BRAND_NAME[lang]}</span>
         </a>
 

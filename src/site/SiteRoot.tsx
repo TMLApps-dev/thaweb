@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronDown, Smartphone, ShieldCheck, BookOpen, Volume2, ArrowDownUp, Languages, BookMarked } from 'lucide-react';
-import { BrandIcon } from '../shared/components/BrandIcon';
+import { BrandLogo } from '../shared/components/BrandLogo';
 import { FEATURE_FLAGS } from '../shared/config/flags';
 import { getAppHref, getSiteRoute, type UiLang } from '../shared/config/urls';
 import { BRAND_NAME, detectBrowserLang, isRtl, TRANSLATIONS } from '../shared/i18n/translations';
@@ -10,11 +10,11 @@ import { SubPages, type SiteSubpage } from './components/SubPages';
 
 const FEATURE_ICONS = [BookOpen, Languages, Volume2, ArrowDownUp, BookMarked, ShieldCheck];
 
-function parseSiteLocation(): { lang: UiLang; subpage: SiteSubpage | null } {
-  const path = window.location.pathname;
+function parseSiteLocation(pathname?: string): { lang: UiLang; subpage: SiteSubpage | null } {
+  const path = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/fr/');
   const match = path.match(/^\/(fr|ar|en)(?:\/([a-z-]+))?\/?$/);
   if (!match) {
-    return { lang: detectBrowserLang(), subpage: null };
+    return { lang: typeof window !== 'undefined' ? detectBrowserLang() : 'fr', subpage: null };
   }
   const lang = match[1] as UiLang;
   const sub = match[2] as SiteSubpage | undefined;
@@ -25,8 +25,12 @@ function parseSiteLocation(): { lang: UiLang; subpage: SiteSubpage | null } {
   };
 }
 
-export const SiteRoot: React.FC = () => {
-  const [{ lang, subpage }, setRouteState] = useState(parseSiteLocation);
+interface SiteRootProps {
+  initialPath?: string;
+}
+
+export const SiteRoot: React.FC<SiteRootProps> = ({ initialPath }) => {
+  const [{ lang, subpage }, setRouteState] = useState(() => parseSiteLocation(initialPath));
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const t = TRANSLATIONS[lang];
   const rtl = isRtl(lang);
@@ -34,8 +38,8 @@ export const SiteRoot: React.FC = () => {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-    document.title = t.meta.title;
-  }, [lang, rtl, t.meta.title]);
+    document.title = subpage ? t.meta.subpages[subpage].title : t.meta.title;
+  }, [lang, rtl, subpage, t.meta]);
 
   useEffect(() => {
     const onPopState = () => setRouteState(parseSiteLocation());
@@ -246,7 +250,7 @@ export const SiteRoot: React.FC = () => {
       <footer className="border-t border-[#E5E1D6] bg-white py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <BrandIcon size={28} />
+            <BrandLogo size={52} alt={BRAND_NAME[lang]} />
             <div>
               <p className="font-display text-base font-semibold text-[#14513E]">
                 {BRAND_NAME[lang]}

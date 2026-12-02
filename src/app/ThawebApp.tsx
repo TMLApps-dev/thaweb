@@ -488,15 +488,27 @@ export const ThawebApp: React.FC = () => {
     t.app.audioError,
   ]);
 
-  // Center tap: if active playback/auto-scroll session is running, tap pauses/resumes WITHOUT showing dashboard
+  // Center tap: when playing/scrolling, pause playback and open the menu; otherwise toggle the menu
   const handleCenterTap = useCallback(() => {
-    if (isPlaying || (isPaused && (activeVerseKey || fixedScrolling))) {
-      handleTogglePlayPause();
+    if (isPlaying) {
+      if (settings.autoScrollMode === 'fixed' && fixedScrolling) {
+        setIsPaused(true);
+        setIsPlaying(false);
+      } else if (audioRef.current) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+        setIsPaused(true);
+      } else {
+        setIsPlaying(false);
+        setIsPaused(true);
+      }
+      setDashboardOpen(true);
+      setHeaderPeek(true);
       return;
     }
     setDashboardOpen((v) => !v);
     setHeaderPeek(true);
-  }, [isPlaying, isPaused, activeVerseKey, fixedScrolling, handleTogglePlayPause]);
+  }, [isPlaying, settings.autoScrollMode, fixedScrolling]);
 
   // Keyboard shortcuts
   useEffect(() => {

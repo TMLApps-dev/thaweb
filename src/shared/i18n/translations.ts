@@ -19,7 +19,7 @@ export function detectBrowserLang(): UiLang {
 export const BRAND_NAME: Record<UiLang, string> = {
   fr: 'Thaweb',
   en: 'Thaweb',
-  ar: 'ثَوَاب',
+  ar: 'ثواب',
 };
 
 export interface Translations {
@@ -27,6 +27,12 @@ export interface Translations {
     title: string;
     description: string;
     appTitle: string;
+    ogLocale: string;
+    ogImageAlt: string;
+    subpages: Record<
+      'sources' | 'privacy' | 'terms' | 'support' | 'contact',
+      { title: string; description: string }
+    >;
   };
   nav: {
     features: string;
@@ -247,6 +253,35 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       description:
         'Lisez le Coran verset par verset ou en page mushaf plein écran, avec traduction, audio et défilement automatique. Gratuit, sans pub, sans compte et hors ligne.',
       appTitle: 'Thaweb — Lecteur du Coran',
+      ogLocale: 'fr_FR',
+      ogImageAlt: 'Thaweb — Lire et méditer le Coran dans un sanctuaire calme, gratuit et hors ligne',
+      subpages: {
+        sources: {
+          title: 'Sources vérifiées et licences — Thaweb',
+          description:
+            'Origine vérifiée du texte coranique Uthmani, pagination du mushaf Médinois, traductions, tafsirs, récitations audio et polices libres utilisés par Thaweb.',
+        },
+        privacy: {
+          title: 'Politique de confidentialité — Thaweb',
+          description:
+            'Thaweb fonctionne sans compte, sans publicité et sans suivi. Signets, progression de lecture et réglages restent stockés localement sur votre appareil.',
+        },
+        terms: {
+          title: 'Conditions d’utilisation — Thaweb',
+          description:
+            'Conditions simples d’utilisation de Thaweb, lecteur du Coran gratuit, vérifié, sans publicité et respectueux des sources religieuses reconnues.',
+        },
+        support: {
+          title: 'Soutenir Thaweb — Projet libre sans pub',
+          description:
+            'Toutes les fonctions de Thaweb sont gratuites et ouvertes à tous. Découvrez comment soutenir bénévolement l’hébergement et le développement.',
+        },
+        contact: {
+          title: 'Contacter l’équipe — Thaweb',
+          description:
+            'Une question, une suggestion ou un signalement d’affichage sur Thaweb ? Contactez directement l’équipe par courriel pour toute remarque.',
+        },
+      },
     },
     nav: {
       features: 'Fonctionnalités',
@@ -467,7 +502,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       play: 'Écouter',
       pause: 'Pause',
       pausedState: 'En pause',
-      followRecitation: 'Suivre la récitation',
+      followRecitation: 'Suivre l’audio',
       fixedSpeed: 'Vitesse fixe',
       speedLabel: 'Vitesse',
       reciterLabel: 'Récitateur',
@@ -595,6 +630,35 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       description:
         'Read the Quran in fullscreen mushaf or verse-by-verse with translation, audio recitation, and auto-scroll. Free, ad-free, no account, offline-ready.',
       appTitle: 'Thaweb — Quran Reader',
+      ogLocale: 'en_US',
+      ogImageAlt: 'Thaweb — Read and reflect on the Quran in a calm, ad-free offline sanctuary',
+      subpages: {
+        sources: {
+          title: 'Verified Sources & Credits — Thaweb',
+          description:
+            'Verified origin of the Uthmani Quran text, 604-page Madani pagination, translations, tafsirs, audio recitations, and open fonts used in Thaweb.',
+        },
+        privacy: {
+          title: 'Privacy Policy — Thaweb',
+          description:
+            'Thaweb works without accounts, advertisements, or tracking cookies. Bookmarks, reading progress, and preferences stay strictly local on your device.',
+        },
+        terms: {
+          title: 'Terms of Use — Thaweb',
+          description:
+            'Simple terms of use for Thaweb, a free, ad-free, integrity-checked Quran reader built with respect for verified scholarly sources.',
+        },
+        support: {
+          title: 'Support Thaweb — Ad-free Quran reader',
+          description:
+            'Every feature in Thaweb is free and unlocked for all. Learn how voluntary support helps maintain hosting and independent development.',
+        },
+        contact: {
+          title: 'Contact the Team — Thaweb',
+          description:
+            'Have a question, suggestion, or display report regarding Thaweb? Reach out directly to our team by email.',
+        },
+      },
     },
     nav: {
       features: 'Features',
@@ -815,7 +879,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       play: 'Play',
       pause: 'Pause',
       pausedState: 'Paused',
-      followRecitation: 'Follow recitation',
+      followRecitation: 'Follow audio',
       fixedSpeed: 'Fixed speed',
       speedLabel: 'Speed',
       reciterLabel: 'Reciter',
@@ -939,10 +1003,39 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
   },
   ar: {
     meta: {
-      title: 'ثَوَاب — قراءة القرآن الكريم وتدبره في سكينة',
+      title: 'ثواب — قراءة القرآن الكريم وتدبره في سكينة',
       description:
         'اقرأ القرآن الكريم صفحةً كاملةً أو آيةً بآية مع الترجمة والتلاوة الصوتية والتمرير التلقائي. مجاني، بلا إعلانات، بلا حساب، ويعمل دون اتصال.',
-      appTitle: 'ثَوَاب — مصحف القراءة',
+      appTitle: 'ثواب — مصحف القراءة',
+      ogLocale: 'ar',
+      ogImageAlt: 'ثواب — قراءة القرآن الكريم وتدبره في سكينة، مجاني وبلا إعلانات ويعمل دون اتصال',
+      subpages: {
+        sources: {
+          title: 'المصادر والتراخيص الموثّقة — ثواب',
+          description:
+            'مصادر النص القرآني العثماني، ترقيم صفحات المصحف الشريف، الترجمات والتفاسير والتلاوات الصوتية والخطوط المفتوحة المعتمدة في ثواب.',
+        },
+        privacy: {
+          title: 'سياسة الخصوصية — ثواب',
+          description:
+            'يعمل ثواب بلا حساب ولا إعلانات ولا ملفات تتبع؛ تبقى الإشارات المرجعية وموضع القراءة وتفضيلاتك محفوظة محلياً على جهازك فقط.',
+        },
+        terms: {
+          title: 'شروط الاستخدام — ثواب',
+          description:
+            'شروط استخدام واضحة لتطبيق ثواب المجاني لقراءة القرآن الكريم وتدبره، مع التحقق الآلي من سلامة النص واحترام المصادر المعتمدة.',
+        },
+        support: {
+          title: 'دعم ثواب — مشروع مجاني بلا إعلانات',
+          description:
+            'جميع مزايا ثواب متاحة مجاناً للجميع بلا إعلانات أو قيود. تعرّف على سبل الدعم الاختياري للمساعدة في الاستضافة والتطوير المستقل.',
+        },
+        contact: {
+          title: 'اتصل بفريق ثواب — ثواب',
+          description:
+            'هل لديك سؤال أو اقتراح أو ملاحظة حول العرض في تطبيق ثواب؟ تواصل مباشرة مع فريق ثواب عبر البريد الإلكتروني.',
+        },
+      },
     },
     nav: {
       features: 'المزايا',
@@ -1018,7 +1111,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       heading: 'أسئلة شائعة',
       items: [
         {
-          q: 'هل يعمل تطبيق ثَوَاب دون اتصال بالإنترنت؟',
+          q: 'هل يعمل تطبيق ثواب دون اتصال بالإنترنت؟',
           a: 'نعم. بعد التحميل الأول يُحفظ نص القرآن كاملاً (٦٠٤ صفحات) مع السور والتفاسير والتلاوات التي حمّلتها للعمل دون اتصال.',
         },
         {
@@ -1036,13 +1129,13 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       ],
     },
     install: {
-      heading: 'تثبيت ثَوَاب على جهازك',
+      heading: 'تثبيت ثواب على جهازك',
       subheading: 'تطبيق ويب تقدّمي خفيف يُثبّت مباشرة من المتصفح خلال ثوانٍ.',
       steps: [
         {
           platform: 'أندرويد (كروم)',
           steps: [
-            'افتح ثَوَاب في متصفح كروم.',
+            'افتح ثواب في متصفح كروم.',
             'المس القائمة ⋮ أعلى الشاشة.',
             'اختر «تثبيت التطبيق».',
           ],
@@ -1050,7 +1143,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
         {
           platform: 'آيفون وآيباد (سفاري)',
           steps: [
-            'افتح ثَوَاب في متصفح سفاري.',
+            'افتح ثواب في متصفح سفاري.',
             'المس زر المشاركة أسفل الشاشة.',
             'اختر «إضافة إلى الشاشة الرئيسية».',
           ],
@@ -1058,7 +1151,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
         {
           platform: 'الحاسوب (كروم / إيدج)',
           steps: [
-            'افتح ثَوَاب في المتصفح.',
+            'افتح ثواب في المتصفح.',
             'انقر على أيقونة التثبيت في شريط العنوان.',
             'أكّد الفتح في نافذة مستقلة.',
           ],
@@ -1067,10 +1160,10 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       ctaButton: 'فتح التطبيق وتثبيته',
     },
     support: {
-      title: 'دعم ثَوَاب',
+      title: 'دعم ثواب',
       heading: 'ادعم مشروعاً مجانياً وخالياً من الإعلانات',
       intro:
-        'تطبيق ثَوَاب مجاني بالكامل بجميع مزاياه ودون أي إعلانات. دعمك الاختياري يساعد على تغطية الاستضافة والتطوير المستقل.',
+        'تطبيق ثواب مجاني بالكامل بجميع مزاياه ودون أي إعلانات. دعمك الاختياري يساعد على تغطية الاستضافة والتطوير المستقل.',
       localNote:
         'تُعرض وسائل الدعم المحلية المناسبة في الجزائر (بريدي موب / CCP والتحويل المحلي) بوضوح قبل تفعيل أي بوابة دفع.',
       ctaLabel: 'تواصل معنا للدعم',
@@ -1080,7 +1173,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       title: 'المصادر والاعتمادات',
       heading: 'مصادر موثّقة وتراخيص واضحة',
       intro:
-        'لا يولّد ثَوَاب أي نص ديني آلياً؛ كل مصدر موثّق ومعتمد ويُذكر مع ترخيصه.',
+        'لا يولّد ثواب أي نص ديني آلياً؛ كل مصدر موثّق ومعتمد ويُذكر مع ترخيصه.',
       items: [
         {
           name: 'النص القرآني العثماني (مجمع الملك فهد)',
@@ -1119,7 +1212,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       heading: 'احترام كامل لخصوصيتك',
       updated: 'آخر تحديث: ديسمبر ٢٠٢٦',
       paragraphs: [
-        'لا يجمع ثَوَاب أي بيانات شخصية، ولا يطلب إنشاء حساب، ولا يستخدم ملفات تعريف ارتباط إعلانية أو تتبعية.',
+        'لا يجمع ثواب أي بيانات شخصية، ولا يطلب إنشاء حساب، ولا يستخدم ملفات تعريف ارتباط إعلانية أو تتبعية.',
         'موضع القراءة والإشارات المرجعية وخطة الختمة وإعدادات المظهر تُحفظ محلياً على جهازك فقط (IndexedDB و localStorage).',
         'عند طلب ترجمة أو تفسير أو تلاوة، يُرسل طلب المحتوى القياسي فقط دون إنشاء ملف للمستخدم.',
         'يمكنك تصدير بياناتك أو مسحها في أي وقت من الإعدادات.',
@@ -1129,14 +1222,14 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       title: 'شروط الاستخدام',
       heading: 'شروط استخدام واضحة',
       paragraphs: [
-        'يُقدّم ثَوَاب مجاناً لتيسير قراءة القرآن الكريم والاستماع إليه وتدبّره.',
+        'يُقدّم ثواب مجاناً لتيسير قراءة القرآن الكريم والاستماع إليه وتدبّره.',
         'يساعد التطبيق على القراءة ومراجعة التفاسير والترجمات المعتمدة، ولا يُغني عن التلقّي على يد معلم متقن أو الرجوع إلى أهل العلم.',
         'على الرغم من الفحص الآلي لسلامة النص (٦٬٢٣٦ آية وبصمة SHA-256)، يُرجى مراسلتنا فوراً عند ملاحظة أي خلل في العرض.',
       ],
     },
     contact: {
       title: 'اتصل بنا',
-      heading: 'راسل فريق ثَوَاب',
+      heading: 'راسل فريق ثواب',
       intro: 'لأي استفسار أو اقتراح أو تنبيه حول العرض، تواصل معنا مباشرة.',
       emailLabel: 'إرسال بريد إلكتروني',
     },
@@ -1147,7 +1240,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       sources: 'المصادر',
       support: 'الدعم',
       contact: 'اتصل بنا',
-      copyright: 'ثَوَاب — قراءة هادئة ومحترمة.',
+      copyright: 'ثواب — قراءة هادئة ومحترمة.',
     },
     app: {
       loading: 'جارٍ التحقّق من سلامة النص…',
@@ -1188,7 +1281,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
       updateAvailable: 'يتوفّر تحديث خفيف للتطبيق.',
       reloadApp: 'تحديث',
       installApp: 'تثبيت',
-      iosInstallTitle: 'تثبيت ثَوَاب على آيفون / آيباد',
+      iosInstallTitle: 'تثبيت ثواب على آيفون / آيباد',
       iosInstallSteps: 'المس زر المشاركة في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».',
       hints: {
         centerTap: 'المس وسط الصفحة لإظهار القائمة',
@@ -1275,7 +1368,7 @@ export const TRANSLATIONS: Record<UiLang, Translations> = {
         importError: 'ملف النسخة غير صالح.',
         aboutSources: 'حول التطبيق والمصادر',
         privacyLink: 'الخصوصية',
-        supportLink: 'دعم ثَوَاب',
+        supportLink: 'دعم ثواب',
         fontCheckLink: 'فحص الخط العثماني (٢٠ آية)',
       },
       fontTest: {

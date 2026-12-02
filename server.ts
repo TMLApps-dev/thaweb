@@ -3,10 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { getAppUrl, getSiteUrl, SUPPORTED_LANGS, type UiLang } from './src/shared/config/urls';
-import { TRANSLATIONS } from './src/shared/i18n/translations';
+import { BRAND_NAME, TRANSLATIONS } from './src/shared/i18n/translations';
+import { renderSiteHtml } from './src/site/ssr';
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
+
+type ValidSubpage = 'sources' | 'privacy' | 'terms' | 'support' | 'contact';
+const VALID_SUBPAGES = new Set<ValidSubpage>(['sources', 'privacy', 'terms', 'support', 'contact']);
 
 // Lightweight in-memory relay cache (only for Quran.com API v4 fallback if CORS/rate-limit occurs)
 const relayCache = new Map<string, { body: string; contentType: string; expiresAt: number }>();
@@ -23,22 +27,32 @@ function detectLangFromHeader(header: string | undefined): UiLang {
   return 'fr';
 }
 
-function parseRouteInfo(reqPath: string): { isApp: boolean; lang: UiLang; subpage: string } {
+function escapeAttr(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+function parseRouteInfo(reqPath: string): {
+  isApp: boolean;
+  lang: UiLang;
+  subpage: ValidSubpage | '';
+} {
   if (reqPath === '/app' || reqPath.startsWith('/app/')) {
     return { isApp: true, lang: 'fr', subpage: '' };
   }
-  const match = reqPath.match(/^\/(fr|ar|en)(?:\/(.*))?$/);
+  const match = reqPath.match(/^\/(fr|ar|en)(?:\/([a-z-]+))?\/?$/);
   if (match) {
+    const rawSub = (match[2] || '').replace(/\/+$/, '');
+    const subpage = VALID_SUBPAGES.has(rawSub as ValidSubpage) ? (rawSub as ValidSubpage) : '';
     return {
       isApp: false,
       lang: match[1] as UiLang,
-      subpage: (match[2] || '').replace(/\/+$/, ''),
+      subpage,
     };
   }
   return { isApp: false, lang: 'fr', subpage: '' };
 }
 
-function injectRouteHead(html: string, reqPath: string, queryLang?: string): string {
+function injectRouteHeadAndBody(html: string, reqPath: string, queryLang?: string): string {
   const siteUrl = getSiteUrl();
   const appUrl = getAppUrl(siteUrl);
   const { isApp, lang, subpage } = parseRouteInfo(reqPath);
@@ -46,12 +60,21 @@ function injectRouteHead(html: string, reqPath: string, queryLang?: string): str
     isApp && (queryLang === 'fr' || queryLang === 'ar' || queryLang === 'en') ? queryLang : lang;
   const t = TRANSLATIONS[effectiveLang];
   const dir = effectiveLang === 'ar' ? 'rtl' : 'ltr';
+  const siteName = BRAND_NAME[effectiveLang];
 
-  const title = isApp ? t.meta.appTitle : t.meta.title;
-  const description = t.meta.description;
-  const canonical = isApp
-    ? appUrl
-    : `${siteUrl}/${effectiveLang}/${subpage ? subpage : ''}`;
+  const pageMeta =
+    !isApp && subpage
+      ? t.meta.subpages[subpage]
+      : {
+          title: isApp ? t.meta.appTitle : t.meta.title,
+          description: t.meta.description,
+        };
+
+  const title = pageMeta.title;
+  const description = pageMeta.description;
+  const canonical = isApp ? appUrl : `${siteUrl}/${effectiveLang}/${subpage}`;
+  const ogImage = `${siteUrl}/og-${effectiveLang}.png`;
+  const ogImageAlt = t.meta.ogImageAlt;
 
   const headExtras: string[] = [];
 
@@ -61,19 +84,39 @@ function injectRouteHead(html: string, reqPath: string, queryLang?: string): str
   } else {
     headExtras.push(`<link rel="canonical" href="${canonical}" />`);
     for (const l of SUPPORTED_LANGS) {
-      const alt = `${siteUrl}/${l}/${subpage ? subpage : ''}`;
+      const alt = `${siteUrl}/${l}/${subpage}`;
       headExtras.push(`<link rel="alternate" hreflang="${l}" href="${alt}" />`);
     }
-    headExtras.push(`<link rel="alternate" hreflang="x-default" href="${siteUrl}/fr/" />`);
+    headExtras.push(`<link rel="alternate" hreflang="x-default" href="${siteUrl}/fr/${subpage}" />`);
+
+    headExtras.push(`<meta property="og:locale" content="${t.meta.ogLocale}" />`);
+    for (const altLang of SUPPORTED_LANGS) {
+      if (altLang !== effectiveLang) {
+        headExtras.push(
+          `<meta property="og:locale:alternate" content="${TRANSLATIONS[altLang].meta.ogLocale}" />`
+        );
+      }
+    }
+
+    headExtras.push(`<meta property="og:image" content="${ogImage}" />`);
+    headExtras.push('<meta property="og:image:width" content="1200" />');
+    headExtras.push('<meta property="og:image:height" content="630" />');
+    headExtras.push('<meta property="og:image:type" content="image/png" />');
+    headExtras.push(`<meta property="og:image:alt" content="${escapeAttr(ogImageAlt)}" />`);
+    headExtras.push(`<meta name="twitter:title" content="${escapeAttr(title)}" />`);
+    headExtras.push(`<meta name="twitter:description" content="${escapeAttr(description)}" />`);
+    headExtras.push(`<meta name="twitter:image" content="${ogImage}" />`);
+    headExtras.push(`<meta name="twitter:image:alt" content="${escapeAttr(ogImageAlt)}" />`);
 
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: effectiveLang === 'ar' ? 'ثَوَاب — Thaweb' : 'Thaweb',
+      name: siteName,
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'Android, iOS, Web',
       inLanguage: ['fr', 'ar', 'en'],
-      url: siteUrl,
+      url: canonical,
+      image: ogImage,
       description,
       offers: {
         '@type': 'Offer',
@@ -88,21 +131,35 @@ function injectRouteHead(html: string, reqPath: string, queryLang?: string): str
 
   let result = html
     .replace(/<html[^>]*>/, `<html lang="${effectiveLang}" dir="${dir}">`)
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(title)}</title>`)
     .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
-      `<meta name="description" content="${description.replace(/"/g, '&quot;')}" />`
+      /<meta\s+name="description"[\s\S]*?\/?>/,
+      `<meta name="description" content="${escapeAttr(description)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:site_name"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:site_name" content="${escapeAttr(siteName)}" />`
+    )
+    .replace(
+      /<meta\s+name="apple-mobile-web-app-title"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="apple-mobile-web-app-title" content="${escapeAttr(siteName)}" />`
     )
     .replace(
       /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
-      `<meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />`
+      `<meta property="og:title" content="${escapeAttr(title)}" />`
     )
     .replace(
-      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
-      `<meta property="og:description" content="${description.replace(/"/g, '&quot;')}" />`
+      /<meta\s+property="og:description"[\s\S]*?\/?>/,
+      `<meta property="og:description" content="${escapeAttr(description)}" />`
     );
 
   result = result.replace('</head>', `    ${headExtras.join('\n    ')}\n  </head>`);
+
+  if (!isApp) {
+    const ssrHtml = renderSiteHtml(reqPath);
+    result = result.replace('<div id="root"></div>', `<div id="root">${ssrHtml}</div>`);
+  }
+
   return result;
 }
 
@@ -137,10 +194,12 @@ async function startServer() {
       .map((sub) => {
         return SUPPORTED_LANGS.map((lang) => {
           const loc = `${siteUrl}/${lang}/${sub}`;
-          const alternates = SUPPORTED_LANGS.map(
-            (altLang) =>
-              `<xhtml:link rel="alternate" hreflang="${altLang}" href="${siteUrl}/${altLang}/${sub}" />`
-          ).join('');
+          const alternates =
+            SUPPORTED_LANGS.map(
+              (altLang) =>
+                `<xhtml:link rel="alternate" hreflang="${altLang}" href="${siteUrl}/${altLang}/${sub}" />`
+            ).join('') +
+            `<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/fr/${sub}" />`;
           return `<url><loc>${loc}</loc>${alternates}<changefreq>monthly</changefreq></url>`;
         }).join('');
       })
@@ -159,7 +218,7 @@ async function startServer() {
     res.type('application/json').sendFile(path.join(publicDir, '.well-known/assetlinks.json'));
   });
 
-  // Service Worker scoped strictly to /app/
+  // Service Worker scoped strictly to /app/ (never blocked by X-Robots-Tag)
   app.get('/app/sw.js', (_req, res) => {
     res.setHeader('Service-Worker-Allowed', '/app/');
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
@@ -241,8 +300,11 @@ async function startServer() {
         let html = fs.readFileSync(templatePath, 'utf8');
         html = await vite.transformIndexHtml(req.originalUrl, html);
         const queryLang = typeof req.query.lang === 'string' ? req.query.lang : undefined;
-        html = injectRouteHead(html, req.path, queryLang);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+        html = injectRouteHeadAndBody(html, req.path, queryLang);
+        if (req.path === '/app' || req.path.startsWith('/app/')) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(html);
       } catch (e) {
         vite.ssrFixStacktrace(e as Error);
         next(e);
@@ -257,7 +319,13 @@ async function startServer() {
       }
       const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
       const queryLang = typeof req.query.lang === 'string' ? req.query.lang : undefined;
-      res.status(200).set({ 'Content-Type': 'text/html' }).end(injectRouteHead(indexHtml, req.path, queryLang));
+      if (req.path === '/app' || req.path.startsWith('/app/')) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
+      res
+        .status(200)
+        .set({ 'Content-Type': 'text/html; charset=utf-8' })
+        .end(injectRouteHeadAndBody(indexHtml, req.path, queryLang));
     });
   }
 

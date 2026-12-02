@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Check, Download, ExternalLink, FileCheck2, Smartphone, Upload, X } from 'lucide-react';
+import { BrandLogo } from '../../shared/components/BrandLogo';
 import { FEATURE_FLAGS } from '../../shared/config/flags';
 import { getSiteRoute, SUPPORTED_LANGS, type UiLang } from '../../shared/config/urls';
 import {
@@ -8,7 +9,7 @@ import {
   TAFSIR_EDITIONS,
   TRANSLATION_EDITIONS,
 } from '../../shared/data/catalogs';
-import { TRANSLATIONS } from '../../shared/i18n/translations';
+import { BRAND_NAME, TRANSLATIONS } from '../../shared/i18n/translations';
 import type {
   AppSettings,
   Bookmark,
@@ -447,6 +448,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* About, Sources, Privacy, Support & Font Verification */}
           <div className="space-y-2 border-t border-[var(--thw-border)] pt-4 text-xs">
+            <div className="flex items-center gap-3 pb-2">
+              <BrandLogo size={52} alt={BRAND_NAME[uiLang]} />
+              <div>
+                <p className="font-display text-base font-semibold text-[var(--thw-green)]">
+                  {BRAND_NAME[uiLang]}
+                </p>
+                <p className="text-[11px] text-[var(--thw-text-muted)]">{t.footer.tagline}</p>
+              </div>
+            </div>
             <a
               href={getSiteRoute(uiLang, 'sources')}
               className="flex min-h-[40px] items-center justify-between text-[var(--thw-text)] hover:text-[var(--thw-green)]"
